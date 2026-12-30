@@ -27,6 +27,18 @@ public class Main {
 
         // 2. Evaluar el primer argumento (-m o -crea)
         switch (args[0]) {
+
+
+            case "-a":
+                try {
+                    Gasolina.main();
+                    //Basico.basico();
+                } catch (Exception e){
+                    VistaOutput.mostrarError("cogerRuta", e);
+                }
+                break;
+
+
             case "-m":
             // Llama a la función estática del archivo Menu.java
                 VistaOutput.mostrarMensaje(VistaOutput.menu);

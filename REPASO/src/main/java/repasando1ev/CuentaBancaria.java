@@ -44,7 +44,9 @@ class HiloIngreso implements Runnable {
     public void run() {
         for(int i = 0; i < 1000; i++) {
             // Este hilo ingresa 1000 veces 100€
-            cuenta.ingresar(100);
+            synchronized (cuenta) {
+                cuenta.ingresar(100);
+            }
         }
     }
 }
@@ -57,7 +59,9 @@ class HiloReintegro implements Runnable {
     public void run() {
         for(int i = 0; i < 1000; i++) {
             // Este hilo retira 1000 veces 100€
-            cuenta.reintegrar(100);
+            synchronized (cuenta) {
+                cuenta.reintegrar(100);
+            }
         }
     }
 }
